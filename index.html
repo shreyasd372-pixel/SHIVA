@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIVA | International Travel Agency</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --accent-color: #ffb703;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-book {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .btn-book:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-btn {
+            background: var(--accent-color);
+            color: var(--text-dark);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .hero-btn:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        .section-padding {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        /* --- TOP DESTINATIONS (Cards) --- */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .location {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* --- PACKAGES SECTION --- */
+        .packages-section {
+            background-color: #fff;
+        }
+
+        .package-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+            border-radius: 10px;
+        }
+
+        .package-details {
+            padding: 1.5rem;
+        }
+
+        .package-features {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .package-features span i {
+            color: var(--accent-color);
+            margin-right: 5px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 4rem 5% 1rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #bbb;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #777;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+            .navbar { justify-content: center; }
+            .logo { margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">SHI<span>VA</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#" class="btn-book">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Discover Your Next Adventure</h1>
+        <p>Explore breathtaking destinations, create unforgettable memories, and travel with confidence.</p>
+        <a href="#destinations" class="hero-btn">Start Exploring</a>
+    </section>
+
+    <!-- Top Destinations -->
+    <section class="section-padding" id="destinations">
+        <div class="section-title">
+            <h2>Top Destinations</h2>
+            <p>Our most popular locations chosen by travelers like you.</p>
+        </div>
+
+        <div class="destinations-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bali">
+                </div>
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Tropical Paradise</div>
+                    <p>Experience the spiritual heart of Bali with its lush rice terraces and ancient temples.</p>
+                    <span class="price">From $899</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://www.bing.com/th/id/OIP.5tOhH2k9sSWia7xHgTSaKwHaEo?w=285&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Paris">
+                </div>
+                <div class="card-content">
+                    <h3>Paris, France</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> City of Lights</div>
+                    <p>Walk along the Seine, visit the Eiffel Tower, and enjoy world-class cuisine.</p>
+                    <span class="price">From $1,200</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+                </div>
+                <div class="card-content">
+                    <h3>Tokyo, Japan</h3>
+                    <div class="location"><i class="fas fa-map-marker-alt"></i> Modern & Traditional</div>
+                    <p>Immerse yourself in neon lights, historic shrines, and the best sushi in the world.</p>
+                    <span class="price">From $1,500</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section-padding packages-section" id="packages">
+        <div class="section-title">
+            <h2>Exclusive Packages</h2>
+            <p>Curated itineraries for every type of traveler.</p>
+        </div>
+
+        <div class="destinations-grid">
+            <!-- Package 1 -->
+            <div class="card package-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Beach">
+                </div>
+                <div class="card-content">
+                    <h3>Beach Relaxation</h3>
+                    <div class="package-features">
+                        <span><i class="fas fa-clock"></i> 5 Days</span>
+                        <span><i class="fas fa-user-friends"></i> Couple</span>
+                    </div>
+                    <p>Unwind on pristine white sands with all-inclusive resort stays.</p>
+                    <span class="price">$1,100 / person</span>
+                </div>
+            </div>
+
+            <!-- Package 2 -->
+            <div class="card package-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Mountain">
+                </div>
+                <div class="card-content">
+                    <h3>Mountain Hiking</h3>
+                    <div class="package-features">
+                        <span><i class="fas fa-clock"></i> 7 Days</span>
+                        <span><i class="fas fa-hiking"></i> Adventure</span>
+                    </div>
+                    <p>Conquer the peaks with expert guides and cozy mountain lodges.</p>
+                    <span class="price">$1,450 / person</span>
+                </div>
+            </div>
+
+            <!-- Package 3 -->
+            <div class="card package-card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="City">
+                </div>
+                <div class="card-content">
+                    <h3>City Tour</h3>
+                    <div class="package-features">
+                        <span><i class="fas fa-clock"></i> 4 Days</span>
+                        <span><i class="fas fa-bus"></i> Group</span>
+                    </div>
+                    <p>Explore the history and culture of Europe's most iconic cities.</p>
+                    <span class="price">$950 / person</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+    <div class="footer-content">
+
+    <div class="footer-section">
+
+    <h3>About Us</h3>
+
+    <p>We help travelers explore the most beautiful destinations around the world.</p>
+
+    </div>
+
+    <div class="footer-section">
+
+    <h3>Quick Links</h3>
+
+    <ul>
+
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Destinations</a></li>
+    <li><a href="#">Packages</a></li>
+
+    </ul>
+
+    </div>
+
+    <div class="footer-section">
+
+    <h3>Contact</h3>
+
+    <p>Email: travel@example.com</p>
+    <p>Phone: +91 9876543210</p>
+
+    <div class="social-links">
+
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+    <p>© 2026 SHIVA International Travel</p>
+
+    </div>
+
+    </footer>
+
+    </body>
+    </html>
